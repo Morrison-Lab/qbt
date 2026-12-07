@@ -11,7 +11,7 @@
 version: 2
 updates:
   - package-ecosystem: "github-actions"
-    directory: "/" # .github/workflows/
+    directory: "/"  # .github/workflows/
     schedule:
       interval: "weekly"
     # Batch all action bumps into one PR per run to keep review noise low.
@@ -46,8 +46,15 @@ updates:
     commit-message:
       prefix: "ci"
       include: "scope"
+    # Wait before adopting a new release, so a compromised or broken one is
+    # not pulled in the hour it ships. `default-days` only: the semver-*
+    # variants are rejected for the github-actions ecosystem.
+    cooldown:
+      default-days: 7
 
-  - package-ecosystem: "gitsubmodule"
+  # No cooldown on the submodule, deliberately: `macros` is first-party and
+  # tracked at `main` on purpose, so delaying it gains nothing.
+  - package-ecosystem: "gitsubmodule"  # zizmor: ignore[dependabot-cooldown]
     directory: "/"
     schedule:
       interval: "weekly"

@@ -1,0 +1,47 @@
+# Runs gha's standard check suite for Quarto book repositories in one job.
+#
+# It replaces eleven separate callers (junk files, secrets, non-standard
+# characters, new line breaks, typos, AI tells, YAML, workflow, Markdown and
+# QMD lint, bibliography DOIs) and adds the suite's other checks (orphaned
+# images, typed output, informal definitions), so a book made from this
+# template gets every check gha adds to the suite through the @v3 tag.
+#
+# Link checking stays in check-links.yml (weekly schedule, issue on failure)
+# and check-quarto-links.yml (fragment checks and paths-ignore), because the
+# suite has neither option.
+#
+# See https://github.com/Morrison-Lab/gha#readme for every input.
+name: Check Quarto book
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-quarto-book.yml@v3
+    with:
+      # The old caller used the reusable workflow's default, which also
+      # covers R files; the suite's default leaves them out.
+      non-standard-chars-extensions: '.qmd, .R, .md'
+      # README.md is generated from README.Rmd, so check that source too.
+      new-line-breaks-globs: '*.md *.Rmd'
+      check-links: false
+      check-quarto-links: false
+      # Vendored extensions are linted upstream, not here.
+      yaml-paths-ignore: '_extensions/**'
+      # README.md is generated from README.Rmd by Pandoc, whose list style
+      # markdownlint rejects; README.Rmd is the file people edit.
+      markdown-paths-ignore: 'README.md'
+      # Scope the list-item splice check to the PR diff; with no base it
+      # skips itself.
+      markdown-base-ref: ${{ github.event.pull_request.base.sha }}
+      # lint-qmd's defaults (80-column lines, one H1 per file) contradict
+      # semantic line breaks and Quarto page structure, and the suite has
+      # no per-check fail input to make it warn-only; off until gha has one.
+      lint-qmd: false
