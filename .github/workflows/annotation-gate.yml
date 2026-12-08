@@ -5,7 +5,7 @@
 # pull request. Add that check to the repository ruleset as required.
 name: Annotation gate
 
-on: # zizmor: ignore[dangerous-triggers] -- the gate checks out nothing and runs no code from the triggering run
+on:  # zizmor: ignore[dangerous-triggers] -- the gate checks out nothing and runs no code from the triggering run
   workflow_run:
     workflows: ["*"]
     types: [completed]
@@ -45,7 +45,12 @@ jobs:
       run-attempt: ${{ github.event.workflow_run.run_attempt }}
       head-sha: ${{ github.event.workflow_run.head_sha || inputs.head-sha }}
       all-runs: true
-    #   defer-while-running: true              # only the last gate of a burst does the work
-    #   levels: 'warning,failure'              # skip notices
-    #   allow-patterns: |                      # tracked exceptions, regexes
-    #     lychee .* Rejected status code: 503
+      # gha's review job emits this notice on every PR in a repo with a public
+      # submodule and no SUBMODULES_TOKEN; the anonymous clone succeeds, and a
+      # private submodule would fail the checkout itself. Drop this once
+      # https://github.com/Morrison-Lab/gha/issues/2347 adds it to gha's
+      # default-allow.
+      allow-patterns: |
+        ^SUBMODULES_TOKEN is empty; cloning submodules anonymously
+      # defer-while-running: true  # only the last gate of a burst does the work
+      # levels: 'warning,failure'  # skip notices
