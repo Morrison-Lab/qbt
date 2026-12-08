@@ -48,7 +48,6 @@ This template provides everything you need to quickly start writing your own boo
 - 🔍 **PR Preview** with change highlighting for pull requests
 - ✅ **Automated checks** including spell checking and linting
 - 🤖 **GitHub Copilot integration** with custom setup steps
-- 📝 **AI-powered issue summaries** for new issues
 
 ## Quick Start
 
@@ -167,12 +166,17 @@ Creates a preview deployment for pull requests with:
 - DOCX files with tracked changes
 - Visual indicators for modified chapters
 - Banner showing what changed in the PR
+- Every format `_quarto.yml` declares (HTML, PDF, EPUB and Word) is built in every preview
 
 **Triggers:** PR opened, reopened, synchronized, closed, labeled, or unlabeled
 
 **Labels:**
 
 - Add `no-preview-highlights` label to disable change highlighting if it's glitchy
+
+The workflow is built from the shared workflows in [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha): `preview.yml` builds the preview, and `preview-deploy.yml` publishes it.
+The book has no Quarto freeze cache, so the `clear freezer` label has no effect here.
+Set `execute: freeze: auto` in `_quarto.yml` and `freeze-cache: true` in `publish.yml` to use one.
 
 ### ✅ Spell Check Workflow (`check-spelling.yaml`)
 
@@ -198,31 +202,36 @@ Lints only the R files a pull request changed, so a PR is flagged for lint it in
 Whole-repo lint is what catches a file nobody has touched since `lintr` was added, so keep both.
 Like `lint-project.yaml`, this only reports anything if your project contains R code, including R chunks inside `.qmd` chapters.
 
+### 🚦 Annotation Gate (`annotation-gate.yml`)
+
+When any workflow on a commit finishes, re-checks the latest run of every workflow on that commit and posts one `annotation-gate` check run.
+That check fails on error, warning or notice annotations even when the job that wrote them passed.
+
+**Triggers:** Completion of any workflow run, manual dispatch
+
+### 🧩 Check Merge Drops Workflow (`check-merge-drops.yml`)
+
+Fails when a merge commit silently dropped content: lines either side added since the merge base that appear nowhere in the merged tree.
+That is the sign of a conflict resolved by keeping one side of a whole file.
+
+**Triggers:** Push to main, pull requests, manual dispatch
+
 ### 🤖 Copilot Setup Steps (`copilot-setup-steps.yml`)
 
 Configures the GitHub Copilot coding agent's environment with Quarto and TinyTeX.
 
 **Triggers:** Workflow dispatch, changes to the setup file
 
-### 📝 Issue Summary Workflow (`summary.yml`)
+### ✅ Check Quarto Book Workflow (`check-quarto-book.yml`)
 
-Automatically generates AI-powered summaries for newly opened issues.
-
-**Triggers:** New issue opened
-
-**Permissions required:** The `models: read` permission for AI inference
-
-### 📚 Check Bibliography DOIs Workflow (`check-bibliography-dois.yml`)
-
-Validates that all books and articles in bibliography files meet DOI requirements:
-
-- Every book and article must have a DOI field
-- Every DOI must resolve to a valid URL
-- Reference information is checked against DOI metadata for consistency
+Runs the gha standard check suite for Quarto books in one job:
+junk files, committed secrets, non-standard characters, typos, YAML, workflow (actionlint and zizmor) and Markdown linting, orphaned images, typed code output, informal definitions, and bibliography DOIs.
+Its `.qmd` lint is off, because that lint's 80-column line limit contradicts semantic line breaks.
+Four checks keep their own workflows, because the suite cannot pass the options they use:
+`check-links.yml`, `check-quarto-links.yml`, `check-new-line-breaks.yml` and `check-ai-tells.yml`.
+See the [gha documentation](https://github.com/Morrison-Lab/gha#readme) for the inputs that turn each check off or tune it.
 
 **Triggers:** Push to main, pull requests, manual dispatch
-
-**Note:** This helps maintain high-quality bibliographic references and ensures all citations are properly traceable.
 
 ## Project Structure
 
@@ -241,21 +250,16 @@ Validates that all books and articles in bibliography files meet DOI requirement
 ├── README.md               # This file
 └── .github/
     ├── scripts/             # Scripts for workflows
-    │   ├── add-home-banner.py
-    │   ├── check-bibliography-dois.R
-    │   ├── create-docx-tracked-changes.py
-    │   ├── detect-changed-chapters.py
-    │   ├── highlight-html-changes.py
-    │   └── inject-preview-metadata.py
+    │   ├── add-docx-link.py
+    │   └── check-bibliography-dois.R
     └── workflows/           # GitHub Actions workflows
         ├── publish.yml      # Build and deploy to GitHub Pages
-        ├── preview.yml      # PR preview with change highlighting
+        ├── preview.yml      # Build the PR preview with change highlighting
         ├── check-spelling.yaml  # Spell checking
         ├── lint-project.yaml    # R code linting
         ├── copilot-setup-steps.yml  # GitHub Copilot setup
-        ├── summary.yml      # AI-powered issue summaries
         ├── check-links.yml  # URL reachability checker workflow
-        └── check-bibliography-dois.yml  # Bibliography DOI validation
+        └── check-quarto-book.yml  # Standard check suite
 ```
 
 ## Automated Workflows

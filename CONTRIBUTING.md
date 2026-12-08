@@ -9,6 +9,7 @@ Thank you for your interest in contributing to this book!
 If you're working on content for this book:
 
 1. **Create a new branch** for your work:
+
    ```bash
    git checkout -b chapter/your-topic
    ```
@@ -16,17 +17,20 @@ If you're working on content for this book:
 2. **Edit or create `.qmd` files** for your chapter
 
 3. **Preview your changes** locally:
+
    ```bash
    quarto preview
    ```
 
 4. **Commit your changes**:
+
    ```bash
    git add .
    git commit -m "Add chapter on your topic"
    ```
 
 5. **Push and create a pull request**:
+
    ```bash
    git push origin chapter/your-topic
    ```
@@ -46,6 +50,7 @@ If you're working on content for this book:
 - Use `code` formatting for inline code, file names, and commands
 - Use code blocks with language specification for longer code examples
 - Use callout boxes for important information:
+
   ```markdown
   ::: {.callout-note}
   Important information here
@@ -56,6 +61,7 @@ If you're working on content for this book:
 
 1. Place images in the `images/` directory
 2. Reference them in your `.qmd` file:
+
    ```markdown
    ![Caption text](images/your-image.png){#fig-label}
    ```

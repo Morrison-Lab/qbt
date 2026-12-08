@@ -26,22 +26,24 @@ jobs:
   # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
   copilot-setup-steps:
     runs-on: ubuntu-latest
-    
+
     # Set the permissions to the lowest permissions possible needed for your steps.
     # Copilot will be given its own token for its operations.
     permissions:
       contents: read
-    
+
     # Timeout after 50 minutes (qbt#28 caps every job here at 50; the
     # copilot-setup-steps maximum is 59)
     timeout-minutes: 50
-    
+
     steps:
       # Checkout code - Copilot will do this automatically if we don't,
       # but we need it for any repository-specific setup
       - name: Checkout code
         uses: actions/checkout@v7
-      
+        with:
+          persist-credentials: false
+
       # Install system dependencies required for R packages
       - name: Install system dependencies
         run: |
@@ -57,11 +59,11 @@ jobs:
             libpng-dev \
             libtiff5-dev \
             libjpeg-dev
-      
+
       # Set up pandoc for documentation
       - name: Set up Pandoc
         uses: r-lib/actions/setup-pandoc@v2
-      
+
       # Set up R using the standard GitHub Actions setup
       # Using 'release' to get the latest R version
       - name: Set up R
@@ -69,7 +71,7 @@ jobs:
         with:
           r-version: 'release'
           use-public-rspm: true
-      
+
       # Set up Quarto - required for rendering the website
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
@@ -83,20 +85,20 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tinytex: true
-      
+
       # Verify development environment is properly configured
       - name: Verify development environment
         run: |
           echo "=== Development Environment Status ==="
-          
+
           # Check R installation
           Rscript -e 'cat("R version:", R.version.string, "\n")'
-          
+
           # Verify Quarto is installed and working
           echo ""
           echo "=== Quarto Status ==="
           quarto --version
           quarto list tools
-          
+
           echo ""
           echo "Development environment setup complete!"

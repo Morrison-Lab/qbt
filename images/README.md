@@ -5,6 +5,7 @@ Place your images and figures in this directory.
 ## Naming conventions
 
 Use descriptive names for your images:
+
 - `chapter1-workflow-diagram.png`
 - `results-plot-2024.png`
 - `methodology-flowchart.svg`
@@ -12,6 +13,7 @@ Use descriptive names for your images:
 ## Supported formats
 
 Quarto supports various image formats:
+
 - PNG (`.png`)
 - JPEG (`.jpg`, `.jpeg`)
 - SVG (`.svg`)
