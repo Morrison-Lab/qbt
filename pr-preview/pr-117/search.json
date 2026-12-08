@@ -154,7 +154,7 @@
     "href": "appendix-document-metadata.html",
     "title": "Document Generation Metadata",
     "section": "",
-    "text": "This document was generated from the following git commit:\n\nBranch: claude/qbt-check-suite\nCommit: 7dc66ea\nFull commit hash: 7dc66ea0bd58124d8791fb949166f68ab7eaaafc\nCommit date: 2026-12-07 22:50:44 +0000\n\nWhen transferring edits from this document back to the Quarto source files, use this commit information to set up the PR correctly and account for any commits that have been added since this document was generated.",
+    "text": "This document was generated from the following git commit:\n\nBranch: claude/qbt-check-suite\nCommit: f0d27aa\nFull commit hash: f0d27aa234ddce0a0b8e4775c150e41a5db6246c\nCommit date: 2026-12-08 00:45:31 +0000\n\nWhen transferring edits from this document back to the Quarto source files, use this commit information to set up the PR correctly and account for any commits that have been added since this document was generated.",
     "crumbs": [
       "Appendices",
       "Document Generation Metadata"
