@@ -37,6 +37,9 @@ jobs:
       check-quarto-links: false
       check-new-line-breaks: false
       check-ai-tells: false
+      # The suite passes no base to typos by itself, and typos with no base
+      # skips itself; the old standalone caller diffed against the PR base.
+      typos-base-ref: ${{ github.event.pull_request.base.sha }}
       # Vendored extensions are linted upstream, not here.
       yaml-paths-ignore: '_extensions/**'
       # README.md is generated from README.Rmd by Pandoc, whose list style
