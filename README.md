@@ -203,17 +203,16 @@ Configures the GitHub Copilot coding agent's environment with Quarto and TinyTeX
 
 **Triggers:** Workflow dispatch, changes to the setup file
 
-### 📚 Check Bibliography DOIs Workflow (`check-bibliography-dois.yml`)
+### ✅ Check Quarto Book Workflow (`check-quarto-book.yml`)
 
-Validates that all books and articles in bibliography files meet DOI requirements:
-
-- Every book and article must have a DOI field
-- Every DOI must resolve to a valid URL
-- Reference information is checked against DOI metadata for consistency
+Runs the gha standard check suite for Quarto books in one job:
+junk files, committed secrets, non-standard characters, typos, YAML, workflow (actionlint and zizmor) and Markdown linting, orphaned images, typed code output, informal definitions, and bibliography DOIs.
+Its `.qmd` lint is off, because that lint's 80-column line limit contradicts semantic line breaks.
+Four checks keep their own workflows, because the suite cannot pass the options they use:
+`check-links.yml`, `check-quarto-links.yml`, `check-new-line-breaks.yml` and `check-ai-tells.yml`.
+See the [gha documentation](https://github.com/Morrison-Lab/gha#readme) for the inputs that turn each check off or tune it.
 
 **Triggers:** Push to main, pull requests, manual dispatch
-
-**Note:** This helps maintain high-quality bibliographic references and ensures all citations are properly traceable.
 
 ## Project Structure
 
@@ -240,7 +239,7 @@ Validates that all books and articles in bibliography files meet DOI requirement
             ├── lint-project.yaml    # R code linting
             ├── copilot-setup-steps.yml  # GitHub Copilot setup
             ├── check-links.yml  # URL reachability checker workflow
-            └── check-bibliography-dois.yml  # Bibliography DOI validation
+            └── check-quarto-book.yml  # Standard check suite
 
 ## Automated Workflows
 

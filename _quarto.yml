@@ -111,7 +111,7 @@ format:
     toc: true
     fig-pos: "H"
     hyperrefoptions:
-    - bookmarksnumbered=true
+      - bookmarksnumbered=true
     toc-title: Contents
     df-print: tibble
     links-as-notes: true

@@ -1,0 +1,56 @@
+# Runs gha's standard check suite for Quarto book repositories in one job.
+#
+# It replaces nine separate callers (junk files, secrets, non-standard
+# characters, typos, YAML, workflow, Markdown and QMD lint, bibliography DOIs)
+# and adds the suite's other checks (orphaned images, typed output, informal
+# definitions), so a book made from this template gets every check gha adds
+# to the suite through the @v3 tag.
+#
+# Four checks stay in their own callers, and are off in the suite, because
+# the suite does not pass through the options they use
+# (https://github.com/Morrison-Lab/gha/issues/2343):
+# - check-links.yml: weekly schedule and an issue on failure.
+# - check-quarto-links.yml: fragment checks and paths-ignore.
+# - check-new-line-breaks.yml: paths-ignore for the generated README.md.
+# - check-ai-tells.yml: path filters and warn-only.
+#
+# See https://github.com/Morrison-Lab/gha#readme for every input.
+name: Check Quarto book
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-quarto-book.yml@v3
+    with:
+      # The old caller used the reusable workflow's default, which also
+      # covers R files; the suite's default leaves them out.
+      non-standard-chars-extensions: '.qmd, .R, .md'
+      check-links: false
+      check-quarto-links: false
+      check-new-line-breaks: false
+      check-ai-tells: false
+      # Typos reads only lines added since the base: the PR base on pull
+      # requests, the previous main commit on pushes. With no base (manual
+      # runs) it skips itself silently.
+      typos-base-ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+      # Vendored extensions are linted upstream, not here.
+      yaml-paths-ignore: '_extensions/**'
+      # README.md is generated from README.Rmd by Pandoc, whose list style
+      # markdownlint rejects; README.Rmd is the file people edit.
+      markdown-paths-ignore: 'README.md'
+      # Scope the list-item splice check the same way. With no base it skips
+      # itself with a warning, which an annotation gate fails on, so manual
+      # runs diff against their own commit, which adds no lines.
+      markdown-base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+      # lint-qmd's defaults (80-column lines, one H1 per file) contradict
+      # semantic line breaks and Quarto page structure, and the suite has
+      # no per-check fail input to make it warn-only; off until gha has one.
+      lint-qmd: false

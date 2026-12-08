@@ -1,4 +1,4 @@
-# Configuration for crate-ci/typos, run by .github/workflows/check-typos.yml.
+# Configuration for crate-ci/typos, run by .github/workflows/check-quarto-book.yml (its typos step).
 #
 # Each entry is a spelling typos reads as a mistake but that is kept on
 # purpose. Add one only after checking it really should stay.
