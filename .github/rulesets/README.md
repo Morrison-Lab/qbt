@@ -15,6 +15,21 @@ one with the same `name` already exists, rather than creating a duplicate.
 A ruleset named `protect-default-branch` (the shared base ruleset) counts as the same one.
 Updating it in place renames it to the example's `name`.
 
+Before it updates an existing ruleset, the script compares it with the file.
+A ruleset that already matches is left alone.
+One that differs gets a diff printed and is left unchanged unless you pass `--yes`,
+because the update replaces the whole ruleset and would drop any rule or bypass
+added in the GitHub UI but never exported here
+([Morrison-Lab/rpt#228](https://github.com/Morrison-Lab/rpt/issues/228)).
+Run without `--yes`, the script is also the drift check: it exits 0 when every
+ruleset matches its file and 1 when one differs.
+The comparison ignores an `OrganizationAdmin` bypass, which `main.json` leaves
+out on purpose (see [Editing the ruleset](#editing-the-ruleset)).
+
+```sh
+.github/scripts/apply-rulesets.sh --yes owner/repo   # overwrite a differing ruleset
+```
+
 Requirements:
 
 - `gh` CLI authenticated as a repo admin (org or user). Branch rulesets
@@ -39,7 +54,7 @@ Applies to the default branch:
   an attributed commit can be self-merged, an unattributed one cannot.
 
 - **Required status checks** (not strict - branch does not need to be up
-  to date): `check / link-checker`, `Spellcheck`, `check / check-chars`,
+  to date): `check / link-checker`, `Spellcheck`, `check / check-quarto-book`,
   and `build-deploy`.
   The `build-deploy` context is produced by `preview.yml` on PRs
   (publish.yml only runs on push-to-main, so it can't satisfy this).

@@ -51,7 +51,7 @@
             "context": "Spellcheck"
           },
           {
-            "context": "check / check-chars"
+            "context": "check / check-quarto-book"
           },
           {
             "context": "build-deploy"
