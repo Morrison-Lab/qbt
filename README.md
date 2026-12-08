@@ -183,6 +183,20 @@ Lints only the R files a pull request changed, so a PR is flagged for lint it in
 Whole-repo lint is what catches a file nobody has touched since `lintr` was added, so keep both.
 Like `lint-project.yaml`, this only reports anything if your project contains R code, including R chunks inside `.qmd` chapters.
 
+### 🚦 Annotation Gate (`annotation-gate.yml`)
+
+When any workflow on a commit finishes, re-checks the latest run of every workflow on that commit and posts one `annotation-gate` check run.
+That check fails on error, warning or notice annotations even when the job that wrote them passed.
+
+**Triggers:** Completion of any workflow run, manual dispatch
+
+### 🧩 Check Merge Drops Workflow (`check-merge-drops.yml`)
+
+Fails when a merge commit silently dropped content: lines either side added since the merge base that appear nowhere in the merged tree.
+That is the sign of a conflict resolved by keeping one side of a whole file.
+
+**Triggers:** Push to main, pull requests, manual dispatch
+
 ### 🤖 Copilot Setup Steps (`copilot-setup-steps.yml`)
 
 Configures the GitHub Copilot coding agent's environment with Quarto and TinyTeX.
