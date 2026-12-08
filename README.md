@@ -186,7 +186,7 @@ Like `lint-project.yaml`, this only reports anything if your project contains R 
 ### 🚦 Annotation Gate (`annotation-gate.yml`)
 
 When any workflow on a commit finishes, re-checks the latest run of every workflow on that commit and posts one `annotation-gate` check run.
-That check fails on error or warning annotations even when the job that wrote them passed.
+That check fails on error, warning or notice annotations even when the job that wrote them passed.
 
 **Triggers:** Completion of any workflow run, manual dispatch
 
