@@ -90,6 +90,8 @@ Applies to the default branch:
 
 - **No force-pushes, no branch deletion.**
 
+- **Copilot code review** runs on every push and on draft PRs.
+
 - **Bypass** in `pull_request` mode for repository role id `5`.
   A holder can merge a PR they authored past a failing gate, but still
   cannot push directly to `main`.
