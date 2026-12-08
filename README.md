@@ -192,9 +192,10 @@ Configures the GitHub Copilot coding agent's environment with Quarto and TinyTeX
 ### ✅ Check Quarto Book Workflow (`check-quarto-book.yml`)
 
 Runs the gha standard check suite for Quarto books in one job:
-junk files, committed secrets, non-standard characters, semantic line breaks, typos, AI tells, YAML, workflow (actionlint and zizmor) and Markdown linting, orphaned images, typed code output, informal definitions, and bibliography DOIs.
+junk files, committed secrets, non-standard characters, typos, YAML, workflow (actionlint and zizmor) and Markdown linting, orphaned images, typed code output, informal definitions, and bibliography DOIs.
 Its `.qmd` lint is off, because that lint's 80-column line limit contradicts semantic line breaks.
-Link checking stays in `check-links.yml` and `check-quarto-links.yml`, which carry options the suite does not have.
+Four checks keep their own workflows, because the suite cannot pass the options they use:
+`check-links.yml`, `check-quarto-links.yml`, `check-new-line-breaks.yml` and `check-ai-tells.yml`.
 See the [gha documentation](https://github.com/Morrison-Lab/gha#readme) for the inputs that turn each check off or tune it.
 
 **Triggers:** Push to main, pull requests, manual dispatch
