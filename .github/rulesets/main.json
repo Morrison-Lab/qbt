@@ -51,12 +51,19 @@
             "context": "Spellcheck"
           },
           {
-            "context": "check / check-chars"
+            "context": "check / check-quarto-book"
           },
           {
             "context": "build-deploy"
           }
         ]
+      }
+    },
+    {
+      "type": "copilot_code_review",
+      "parameters": {
+        "review_on_push": true,
+        "review_draft_pull_requests": true
       }
     }
   ],
