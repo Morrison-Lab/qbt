@@ -122,12 +122,23 @@ format:
     number-sections: true
     number-depth: 3
     colorlinks: true
+  # Word and EPUB have no MathJax, so Pandoc converts the math itself
+  # and knows only standard LaTeX.
+  # expand-macros.lua expands the lab macros first,
+  # and docx-vecf.lua then rewrites the vector mark into a form Pandoc can convert
+  # (see the macros README, "EPUB and Word output").
   docx:
     toc: false
     number-sections: true
     highlight-style: github
+    filters:
+      - macros/expand-macros.lua
+      - macros/docx-vecf.lua
   epub:
     toc: true
     number-sections: true
+    filters:
+      - macros/expand-macros.lua
+      - macros/docx-vecf.lua
 
 editor: source
