@@ -1,0 +1,28 @@
+# "Use this template" copies this workflow into every new repository.
+# There it fails until the files it reads no longer hold this template's
+# repository URL, Pages URL, title, package name, or placeholder author.
+# In Morrison-Lab/qbt itself it passes.
+name: Check template identity
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-template-identity.yml@v3
+    with:
+      template: Morrison-Lab/qbt
+      strings: |
+        Your Book Title
+        Quarto Book Template
+        Package: qbt
+        Your Name
+        your.email@example.com
