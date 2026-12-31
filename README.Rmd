@@ -216,6 +216,14 @@ That is the sign of a conflict resolved by keeping one side of a whole file.
 
 **Triggers:** Push to main, pull requests, manual dispatch
 
+### 🪪 Check Template Identity Workflow (`check-template-identity.yml`)
+
+Fails in a repository made from this template while its files still hold the template's repository URL, title, package name, or placeholder author.
+It reads `_quarto.yml`, `DESCRIPTION`, and `index.qmd`, and the agent instruction files for everything but the URL.
+In this repository it passes.
+
+**Triggers:** Push to main, pull requests, manual dispatch
+
 ### 🤖 Copilot Setup Steps (`copilot-setup-steps.yml`)
 
 Configures the GitHub Copilot coding agent's environment with Quarto and TinyTeX.
