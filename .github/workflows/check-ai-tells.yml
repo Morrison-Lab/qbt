@@ -9,12 +9,9 @@ on:
       - '**.md'
       - '**.qmd'
       - '**.Rmd'
-  push:
-    branches: [main]
-    paths:
-      - '**.md'
-      - '**.qmd'
-      - '**.Rmd'
+  # A manual run scans every file. A push to main has no pull request to
+  # compare with, so it would scan every file too, and warn each time.
+  workflow_dispatch:
 
 jobs:
   check-ai-tells:
@@ -22,4 +19,7 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-ai-tells.yml@v3
     with:
+      # Scan only the lines a pull request adds. The default, a scan of every
+      # file, warns on the shared stanza in AGENTS.md, which a book does not edit.
+      base-ref: ${{ github.event.pull_request.base.sha }}
       fail: false
