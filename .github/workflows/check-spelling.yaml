@@ -20,9 +20,9 @@ jobs:
       image: rocker/verse:latest  # zizmor: ignore[unpinned-images] -- tracks the current R toolchain on purpose
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
       - name: Run Spelling Check test
-        uses: insightsengineering/r-spellcheck-action@v3.0.3
+        uses: insightsengineering/r-spellcheck-action@33b8e19df4227812758fadd88d50b710c7620e1f  # v3.0.3
