@@ -154,7 +154,7 @@
     "href": "appendix-document-metadata.html",
     "title": "Document Generation Metadata",
     "section": "",
-    "text": "This document was generated from the following git commit:\n\nBranch: claude/project-thread-2nuz3z\nCommit: 68fcd1e\nFull commit hash: 68fcd1ede9f323a57e2f1fd625fb110d53856f3f\nCommit date: 2026-12-31 02:22:45 +0000\n\nWhen transferring edits from this document back to the Quarto source files, use this commit information to set up the PR correctly and account for any commits that have been added since this document was generated.",
+    "text": "This document was generated from the following git commit:\n\nBranch: claude/project-thread-2nuz3z\nCommit: bd879af\nFull commit hash: bd879aff1663c5752c26757cba9fa578c2f9a374\nCommit date: 2026-12-31 02:28:37 +0000\n\nWhen transferring edits from this document back to the Quarto source files, use this commit information to set up the PR correctly and account for any commits that have been added since this document was generated.",
     "crumbs": [
       "Appendices",
       "Document Generation Metadata"
