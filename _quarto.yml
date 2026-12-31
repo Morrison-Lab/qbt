@@ -18,6 +18,10 @@ book:
   # feeds repo-actions below, so every rendered page links here.
   repo-url: https://github.com/Morrison-Lab/qbt
   repo-actions: [edit, source, issue]
+  # Quarto opens search on a bare "f" or "s" keyup, which also fires after
+  # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
+  search:
+    keyboard-shortcut: ["/"]
   downloads: [pdf, epub, docx]
   chapters:
     - index.qmd
