@@ -52,5 +52,7 @@ jobs:
       # default-allow.
       allow-patterns: |
         ^SUBMODULES_TOKEN is empty; cloning submodules anonymously
-      # defer-while-running: true  # only the last gate of a burst does the work
+      # Only the last gate of a burst does the work (gha#1313). This caller
+      # triggers on every workflow, which the input requires.
+      defer-while-running: true
       # levels: 'warning,failure'  # skip notices
