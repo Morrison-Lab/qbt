@@ -30,6 +30,9 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-quarto-book.yml@v3
     with:
+      # Without this, zizmor skips dependabot.yml, because the repository has a
+      # submodule whose files the job does not check out.
+      workflows-dependabot-with-submodules: true
       # The old caller used the reusable workflow's default, which also
       # covers R files; the suite's default leaves them out.
       non-standard-chars-extensions: '.qmd, .R, .md'
