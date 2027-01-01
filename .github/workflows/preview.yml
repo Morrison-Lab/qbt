@@ -107,10 +107,15 @@ jobs:
   # preview-deploy.yml, a separate workflow, so this reports the build half only.
   #
   # A failed or cancelled build, or a failed docx-link job, fails this check.
-  # A skipped build is acceptable only on a label event: gha skips the build for
-  # labels it does not act on, and the head commit was already built. GitHub
-  # counts a skipped required check as satisfied, so any other skip must fail here.
+  # A skipped build is acceptable on two kinds of event. gha skips the build for
+  # labels it does not act on, and when a pull request closes, since
+  # preview-deploy.yml then removes the preview. Any other skip fails.
+  #
+  # A run with no build reports under another name. Under the required name, its
+  # pass would replace the result of the commit's own build, and a commit whose
+  # build failed could then merge after a label event or a close and a reopen.
   build-deploy:
+    name: ${{ needs.build.result == 'skipped' && 'build-deploy (no build)' || 'build-deploy' }}
     needs: [build, docx-link]
     if: always()
     timeout-minutes: 5
@@ -130,7 +135,7 @@ jobs:
             success) ;;
             skipped)
               case "$EVENT_ACTION" in
-                labeled|unlabeled) ;;
+                labeled|unlabeled|closed) ;;
                 *) echo "::error::preview build was skipped on a $EVENT_ACTION event"; failed=1 ;;
               esac ;;
             *) echo "::error::preview build did not succeed ($BUILD_RESULT)"; failed=1 ;;

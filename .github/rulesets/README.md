@@ -65,8 +65,10 @@ Applies to the default branch:
   `build-deploy` is a small aggregator job in `preview.yml` that reports
   the build under the name the ruleset requires.
   It fails when the build fails or is cancelled, and when the build is
-  skipped on anything but a label event, because GitHub counts a *skipped*
-  required check as satisfied.
+  skipped on anything but a label event or a closed pull request, because
+  GitHub counts a *skipped* required check as satisfied.
+  A run that skips the build reports as `build-deploy (no build)`, so it
+  can't replace the result of the commit's own build.
   A failed deploy no longer fails this check, since it runs after the
   `preview.yml` workflow finishes.
 
