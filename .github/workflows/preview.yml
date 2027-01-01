@@ -111,11 +111,12 @@ jobs:
   # labels it does not act on, and when a pull request closes, since
   # preview-deploy.yml then removes the preview. Any other skip fails.
   #
-  # A run with no build reports under another name. Under the required name, its
-  # pass would replace the result of the commit's own build, and a commit whose
-  # build failed could then merge after a label event or a close and a reopen.
+  # The run for a closed pull request reports under another name, so that its pass
+  # can't stand in for the build of a commit that is reopened later. A label event
+  # must keep the required name: GitHub reads a required check from the newest run
+  # of this workflow, and a missing name there blocks the merge (seen on qbt#134).
   build-deploy:
-    name: ${{ needs.build.result == 'skipped' && 'build-deploy (no build)' || 'build-deploy' }}
+    name: ${{ github.event.action == 'closed' && 'build-deploy (no build)' || 'build-deploy' }}
     needs: [build, docx-link]
     if: always()
     timeout-minutes: 5

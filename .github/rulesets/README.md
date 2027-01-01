@@ -67,8 +67,10 @@ Applies to the default branch:
   It fails when the build fails or is cancelled, and when the build is
   skipped on anything but a label event or a closed pull request, because
   GitHub counts a *skipped* required check as satisfied.
-  A run that skips the build reports as `build-deploy (no build)`, so it
-  can't replace the result of the commit's own build.
+  The run for a closed pull request reports as `build-deploy (no build)`,
+  so its pass can't stand in for a build if the pull request is reopened.
+  A label event's run keeps the required name, because GitHub reads a
+  required check from the newest run of the workflow.
   A failed deploy no longer fails this check, since it runs after the
   `preview.yml` workflow finishes.
 
